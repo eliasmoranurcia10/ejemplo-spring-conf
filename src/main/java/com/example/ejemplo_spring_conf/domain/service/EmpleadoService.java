@@ -12,7 +12,7 @@ import java.util.Optional;
 @Service
 public class EmpleadoService {
 
-    private EmpleadoRepository empleadoRepository;
+    private final EmpleadoRepository empleadoRepository;
 
     public EmpleadoService(@Qualifier("empleadoDaoImpl") EmpleadoRepository empleadoRepository) {
         this.empleadoRepository = empleadoRepository;

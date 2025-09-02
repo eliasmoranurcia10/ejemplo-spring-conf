@@ -21,9 +21,9 @@ public class EmpleadoMemory implements EmpleadoRepository {
         List<Empleado> empleados = new ArrayList<>();
 
         // Agregar empleados
-        empleados.add(new Empleado(1, "Juan", "Developer", 2500F));
-        empleados.add(new Empleado(2, "Ana", "Tester", 2000F));
-        empleados.add(new Empleado(3, "Luis", "Manager", 3500F));
+        empleados.add(new Empleado(1, "Juan", "Bernal", 2500F));
+        empleados.add(new Empleado(2, "Ana", "Torres", 2000F));
+        empleados.add(new Empleado(3, "Luis", "Millones", 3500F));
         return empleados;
     }
 

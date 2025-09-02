@@ -1,16 +1,21 @@
 services:
   postgres:                             #Host name/address se llamara asi postgres en pgadmin
-    image: postgres:16
+    image: postgres
     restart: always
     container_name: spring-conf
     environment:
       POSTGRES_USER: elias               #Username sera root en pgadmin
       POSTGRES_PASSWORD: root           #Password sera root en pgadmin
       POSTGRES_DB: postgres                 #Maintenance database se llamara demo
-    ports:
+    ports: #5434: Se accede en local con localhost | 5432 se accede en remoto con postgres
       - "5434:5432"
     volumes:
-      - data:/var/lib/postgresql/data
+      - ./src/main/resources/data.sql:/docker-entrypoint-initdb.d/data.sql:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U elias -d postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   pgadmin:
     image: dpage/pgadmin4
@@ -18,9 +23,16 @@ services:
       PGADMIN_DEFAULT_EMAIL: admin@admin.com
       PGADMIN_DEFAULT_PASSWORD: admin
     ports:
-      - "8080:80"
+      - "85:80"
     depends_on:
       - postgres
 
-volumes:
-  pgdata:
+#  app:
+#    build: .
+#    profiles: ["app"]
+#    depends_on:
+#      - postgres
+#    ports:
+#      - "8091:8090"
+#    environment:
+#      SPRING_PROFILES_ACTIVE: docker
