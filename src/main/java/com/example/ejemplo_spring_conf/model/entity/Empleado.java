@@ -1,4 +1,4 @@
-package com.example.ejemplo_spring_conf.persistence.entity;
+package com.example.ejemplo_spring_conf.model.entity;
 
 import lombok.Getter;
 import lombok.Setter;

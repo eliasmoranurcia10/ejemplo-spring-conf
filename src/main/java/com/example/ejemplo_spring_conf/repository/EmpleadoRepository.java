@@ -1,6 +1,6 @@
-package com.example.ejemplo_spring_conf.domain.repository;
+package com.example.ejemplo_spring_conf.repository;
 
-import com.example.ejemplo_spring_conf.persistence.entity.Empleado;
+import com.example.ejemplo_spring_conf.model.entity.Empleado;
 
 import java.util.List;
 import java.util.Optional;

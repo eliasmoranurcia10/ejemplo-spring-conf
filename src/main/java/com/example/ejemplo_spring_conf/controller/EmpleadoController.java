@@ -1,8 +1,7 @@
-package com.example.ejemplo_spring_conf.web.controller;
+package com.example.ejemplo_spring_conf.controller;
 
-import com.example.ejemplo_spring_conf.domain.repository.EmpleadoRepository;
-import com.example.ejemplo_spring_conf.domain.service.EmpleadoService;
-import com.example.ejemplo_spring_conf.persistence.entity.Empleado;
+import com.example.ejemplo_spring_conf.service.EmpleadoService;
+import com.example.ejemplo_spring_conf.model.entity.Empleado;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

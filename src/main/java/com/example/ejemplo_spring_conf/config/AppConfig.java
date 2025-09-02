@@ -1,4 +1,4 @@
-package com.example.ejemplo_spring_conf.persistence.util;
+package com.example.ejemplo_spring_conf.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -9,19 +9,19 @@ import java.sql.SQLException;
 
 
 @Component
-public class DbUtil {
+public class AppConfig {
     private static String url;
     private static String user;
     private static String password;
 
-    public DbUtil(
+    public AppConfig(
         @Value("${db.url}") String url,
         @Value("${db.user}") String user,
         @Value("${db.password}") String password
     ) {
-        DbUtil.url = url;
-        DbUtil.user = user;
-        DbUtil.password = password;
+        AppConfig.url = url;
+        AppConfig.user = user;
+        AppConfig.password = password;
     }
 
     public static Connection getConnection() throws SQLException {

@@ -29,10 +29,9 @@ services:
 
 #  app:
 #    build: .
-#    profiles: ["app"]
 #    depends_on:
 #      - postgres
 #    ports:
-#      - "8091:8090"
+#      - "8095:8090"
 #    environment:
 #      SPRING_PROFILES_ACTIVE: docker

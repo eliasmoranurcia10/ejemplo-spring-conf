@@ -1,14 +1,11 @@
-package com.example.ejemplo_spring_conf.persistence.daoImpl;
+package com.example.ejemplo_spring_conf.repository;
 
-import com.example.ejemplo_spring_conf.domain.repository.EmpleadoRepository;
-import com.example.ejemplo_spring_conf.persistence.entity.Empleado;
-import org.springframework.stereotype.Component;
+import com.example.ejemplo_spring_conf.model.entity.Empleado;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Repository("memoryEmpleadoRepo")
 public class EmpleadoMemory implements EmpleadoRepository {

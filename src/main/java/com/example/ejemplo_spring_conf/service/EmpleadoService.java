@@ -1,8 +1,7 @@
-package com.example.ejemplo_spring_conf.domain.service;
+package com.example.ejemplo_spring_conf.service;
 
-import com.example.ejemplo_spring_conf.domain.repository.EmpleadoRepository;
-import com.example.ejemplo_spring_conf.persistence.daoImpl.EmpleadoDaoImpl;
-import com.example.ejemplo_spring_conf.persistence.entity.Empleado;
+import com.example.ejemplo_spring_conf.repository.EmpleadoRepository;
+import com.example.ejemplo_spring_conf.model.entity.Empleado;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 

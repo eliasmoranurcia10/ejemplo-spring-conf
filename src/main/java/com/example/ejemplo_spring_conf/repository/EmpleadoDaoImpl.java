@@ -1,12 +1,9 @@
-package com.example.ejemplo_spring_conf.persistence.daoImpl;
+package com.example.ejemplo_spring_conf.repository;
 
-import com.example.ejemplo_spring_conf.domain.repository.EmpleadoRepository;
-import com.example.ejemplo_spring_conf.persistence.entity.Empleado;
-import com.example.ejemplo_spring_conf.persistence.util.DbUtil;
+import com.example.ejemplo_spring_conf.model.entity.Empleado;
+import com.example.ejemplo_spring_conf.config.AppConfig;
 import org.springframework.context.annotation.Primary;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
-import org.springframework.stereotype.Service;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -19,7 +16,7 @@ public class EmpleadoDaoImpl implements EmpleadoRepository {
 
     @Override
     public Optional<Empleado> findById(int id) throws Exception {
-        Connection c = DbUtil.getConnection();
+        Connection c = AppConfig.getConnection();
         String sql = "SELECT id, nombres, apellidos, salario FROM empleado WHERE id = ?";
         try(
                 PreparedStatement ps = c.prepareStatement(sql)
@@ -36,7 +33,7 @@ public class EmpleadoDaoImpl implements EmpleadoRepository {
 
     @Override
     public List<Empleado> findAll() throws Exception {
-        Connection c = DbUtil.getConnection();
+        Connection c = AppConfig.getConnection();
         String sql = "SELECT id, nombres, apellidos, salario FROM empleado";
         List<Empleado> list = new ArrayList<>();
         try(
@@ -51,7 +48,7 @@ public class EmpleadoDaoImpl implements EmpleadoRepository {
     @Override
     public Empleado insert(Empleado empleado) throws Exception {
         String sql = "INSERT INTO empleado (nombres, apellidos, salario) VALUES (?,?,?)";
-        Connection c = DbUtil.getConnection();
+        Connection c = AppConfig.getConnection();
         try(
                 PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)
         ){
@@ -77,7 +74,7 @@ public class EmpleadoDaoImpl implements EmpleadoRepository {
     @Override
     public int update(Empleado empleado) throws Exception {
         String sql = "UPDATE empleado SET nombres=?, apellidos=?, salario=? WHERE id=?";
-        Connection c = DbUtil.getConnection();
+        Connection c = AppConfig.getConnection();
         try(
                 PreparedStatement ps = c.prepareStatement(sql)
         ) {
@@ -100,7 +97,7 @@ public class EmpleadoDaoImpl implements EmpleadoRepository {
     @Override
     public int delete(int id) throws Exception {
         String sql = "DELETE FROM empleado WHERE id=?";
-        Connection c = DbUtil.getConnection();
+        Connection c = AppConfig.getConnection();
         try(
                 PreparedStatement ps = c.prepareStatement(sql);
         ){
