@@ -26,9 +26,35 @@ public class EmpleadoController {
         return empleado.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
+    @GetMapping("/dao/{id}")
+    public ResponseEntity<Empleado> getByIdByDaoImpl(@PathVariable int id) throws Exception {
+        Optional<Empleado> empleado = this.empleadoService.findByIdByDaoImpl(id);
+        return empleado.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/memory/{id}")
+    public ResponseEntity<Empleado> getByIdByMemory(@PathVariable int id) throws Exception {
+        Optional<Empleado> empleado = this.empleadoService.findByIdByMemory(id);
+        return empleado.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    // LISTAR
+
     @GetMapping
     public ResponseEntity<List<Empleado>> getAll() throws Exception {
         List<Empleado> empleados = this.empleadoService.findAll();
+        return ResponseEntity.ok(empleados);
+    }
+
+    @GetMapping("/dao")
+    public ResponseEntity<List<Empleado>> getAllByDaoImpl() throws Exception {
+        List<Empleado> empleados = this.empleadoService.findAllByDaoImpl();
+        return ResponseEntity.ok(empleados);
+    }
+
+    @GetMapping("/memory")
+    public ResponseEntity<List<Empleado>> getAllByMemory() throws Exception {
+        List<Empleado> empleados = this.empleadoService.findAllByMemory();
         return ResponseEntity.ok(empleados);
     }
 

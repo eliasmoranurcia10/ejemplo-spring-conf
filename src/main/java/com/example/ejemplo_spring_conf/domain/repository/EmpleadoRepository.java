@@ -8,7 +8,7 @@ import java.util.Optional;
 public interface EmpleadoRepository {
     Optional<Empleado> findById(int id) throws Exception;
     List<Empleado> findAll() throws Exception;
-    Empleado insert(Empleado e) throws Exception;
-    int update(Empleado e) throws Exception;
+    Empleado insert(Empleado empleado) throws Exception;
+    int update(Empleado empleado) throws Exception;
     int delete(int id) throws Exception;
 }

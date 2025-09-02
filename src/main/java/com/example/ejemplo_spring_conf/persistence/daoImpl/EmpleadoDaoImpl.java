@@ -3,6 +3,8 @@ package com.example.ejemplo_spring_conf.persistence.daoImpl;
 import com.example.ejemplo_spring_conf.domain.repository.EmpleadoRepository;
 import com.example.ejemplo_spring_conf.persistence.entity.Empleado;
 import com.example.ejemplo_spring_conf.persistence.util.DbUtil;
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
@@ -11,7 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-@Repository
+@Repository("daoImplEmpleadoRepo")
+@Primary
 public class EmpleadoDaoImpl implements EmpleadoRepository {
 
     @Override
@@ -46,22 +49,22 @@ public class EmpleadoDaoImpl implements EmpleadoRepository {
     }
 
     @Override
-    public Empleado insert(Empleado e) throws Exception {
+    public Empleado insert(Empleado empleado) throws Exception {
         String sql = "INSERT INTO empleado (nombres, apellidos, salario) VALUES (?,?,?)";
         Connection c = DbUtil.getConnection();
         try(
                 PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)
         ){
             c.setAutoCommit(false);
-            ps.setString(1, e.getNombres());
-            ps.setString(2, e.getApellidos());
-            ps.setFloat(3, e.getSalario());
+            ps.setString(1, empleado.getNombres());
+            ps.setString(2, empleado.getApellidos());
+            ps.setFloat(3, empleado.getSalario());
             ps.executeUpdate();
             try(ResultSet keys = ps.getGeneratedKeys()){
-                if(keys.next()) e.setId(keys.getInt(1));
+                if(keys.next()) empleado.setId(keys.getInt(1));
             }
             c.commit();
-            return e;
+            return empleado;
         } catch (Exception exception) {
             c.rollback();
             System.out.println("Error en la transaccion");
@@ -72,17 +75,17 @@ public class EmpleadoDaoImpl implements EmpleadoRepository {
     }
 
     @Override
-    public int update(Empleado e) throws Exception {
+    public int update(Empleado empleado) throws Exception {
         String sql = "UPDATE empleado SET nombres=?, apellidos=?, salario=? WHERE id=?";
         Connection c = DbUtil.getConnection();
         try(
                 PreparedStatement ps = c.prepareStatement(sql)
         ) {
             c.setAutoCommit(false);
-            ps.setString(1, e.getNombres());
-            ps.setString(2, e.getApellidos());
-            ps.setFloat(3, e.getSalario());
-            ps.setInt(4, e.getId());
+            ps.setString(1, empleado.getNombres());
+            ps.setString(2, empleado.getApellidos());
+            ps.setFloat(3, empleado.getSalario());
+            ps.setInt(4, empleado.getId());
             c.commit();
             return ps.executeUpdate();
         } catch (Exception exception) {

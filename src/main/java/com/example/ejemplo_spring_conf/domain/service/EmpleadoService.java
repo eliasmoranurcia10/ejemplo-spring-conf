@@ -12,29 +12,60 @@ import java.util.Optional;
 @Service
 public class EmpleadoService {
 
-    private final EmpleadoRepository empleadoRepository;
+    private final EmpleadoRepository empleadoRepositoryDefault;
+    private final EmpleadoRepository daoImplEmpleado;
+    private final EmpleadoRepository memoryEmpleado;
 
-    public EmpleadoService(@Qualifier("empleadoDaoImpl") EmpleadoRepository empleadoRepository) {
-        this.empleadoRepository = empleadoRepository;
+    public EmpleadoService(
+        EmpleadoRepository empleadoRepositoryDefault,
+        @Qualifier("daoImplEmpleadoRepo") EmpleadoRepository daoImplEmpleado,
+        @Qualifier("memoryEmpleadoRepo") EmpleadoRepository memoryEmpleado
+    )
+    {
+        this.empleadoRepositoryDefault = empleadoRepositoryDefault;
+        this.daoImplEmpleado = daoImplEmpleado;
+        this.memoryEmpleado = memoryEmpleado;
     }
+
+    // Encontrar por Id--------------------------------
 
     public Optional<Empleado> findById(int id) throws Exception {
-        return empleadoRepository.findById(id);
+        return empleadoRepositoryDefault.findById(id);
     }
+
+    public Optional<Empleado> findByIdByDaoImpl(int id) throws Exception {
+        return daoImplEmpleado.findById(id);
+    }
+
+    public Optional<Empleado> findByIdByMemory(int id) throws Exception {
+        return memoryEmpleado.findById(id);
+    }
+
+    // listar ---------------------------------------------------
 
     public List<Empleado> findAll() throws Exception {
-        return empleadoRepository.findAll();
+        return empleadoRepositoryDefault.findAll();
     }
 
+    public List<Empleado> findAllByDaoImpl() throws Exception {
+        return daoImplEmpleado.findAll();
+    }
+
+    public List<Empleado> findAllByMemory() throws Exception {
+        return memoryEmpleado.findAll();
+    }
+
+    // insertar ------------------------------------------
+
     public Empleado insert(Empleado empleado) throws Exception {
-        return empleadoRepository.insert(empleado);
+        return empleadoRepositoryDefault.insert(empleado);
     }
 
     public int update(Empleado empleado) throws Exception {
-        return empleadoRepository.update(empleado);
+        return empleadoRepositoryDefault.update(empleado);
     }
 
     public int delete(int id) throws Exception {
-        return empleadoRepository.delete(id);
+        return empleadoRepositoryDefault.delete(id);
     }
 }
