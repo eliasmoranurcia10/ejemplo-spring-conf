@@ -16,8 +16,8 @@ public class DbUtil {
         Properties p = new Properties();
         try(InputStream is = DbUtil.class.getClassLoader().getResourceAsStream("application-dev.properties")){
             if (is != null) p.load(is);
-            url = p.getProperty("db.url","jdbc:postgresql://localhost:5433/postgres");
-            user = p.getProperty("db.user","postgres");
+            url = p.getProperty("db.url","jdbc:postgresql://localhost:5434/postgres");
+            user = p.getProperty("db.user","elias");
             password = p.getProperty("db.password","root");
         } catch (IOException exception){
             throw new RuntimeException("No se pudo cargar application.properties: ", exception);

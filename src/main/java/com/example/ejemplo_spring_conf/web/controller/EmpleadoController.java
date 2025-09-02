@@ -1,6 +1,7 @@
 package com.example.ejemplo_spring_conf.web.controller;
 
-import com.example.ejemplo_spring_conf.domain.dao.EmpleadoDao;
+import com.example.ejemplo_spring_conf.domain.repository.EmpleadoRepository;
+import com.example.ejemplo_spring_conf.domain.service.EmpleadoService;
 import com.example.ejemplo_spring_conf.persistence.entity.Empleado;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,21 +14,21 @@ import java.util.Optional;
 @RequestMapping("/empleados")
 public class EmpleadoController {
 
-    private final EmpleadoDao empleadoDao;
+    private final EmpleadoService empleadoService;
 
-    public EmpleadoController(EmpleadoDao empleadoDao) {
-        this.empleadoDao = empleadoDao;
+    public EmpleadoController(EmpleadoService empleadoService) {
+        this.empleadoService = empleadoService;
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Empleado> getById(@PathVariable int id) throws Exception {
-        Optional<Empleado> empleado = this.empleadoDao.findById(id);
+        Optional<Empleado> empleado = this.empleadoService.findById(id);
         return empleado.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping
     public ResponseEntity<List<Empleado>> getAll() throws Exception {
-        List<Empleado> empleados = this.empleadoDao.findAll();
+        List<Empleado> empleados = this.empleadoService.findAll();
         return ResponseEntity.ok(empleados);
     }
 
@@ -35,7 +36,7 @@ public class EmpleadoController {
     public ResponseEntity<Empleado> addEmpleado(
         @RequestBody Empleado empleado
     ) throws Exception {
-        Empleado empleadoAgregado = this.empleadoDao.insert(empleado);
+        Empleado empleadoAgregado = this.empleadoService.insert(empleado);
         return ResponseEntity.status(HttpStatus.CREATED).body(empleadoAgregado);
     }
 
@@ -43,14 +44,14 @@ public class EmpleadoController {
     public ResponseEntity<Void> updateEmpleado(
         @RequestBody Empleado empleado
     ) throws Exception {
-        int filaActualizada = empleadoDao.update(empleado);
+        int filaActualizada = empleadoService.update(empleado);
         if (filaActualizada != 1) return ResponseEntity.notFound().build();
         return ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable int id) throws Exception {
-        int filaEliminada = this.empleadoDao.delete(id);
+        int filaEliminada = this.empleadoService.delete(id);
         if (filaEliminada != 1) return ResponseEntity.notFound().build();
         return ResponseEntity.ok().build();
     }

@@ -1,0 +1,9 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: "Ejemplo de Spring"
+
+server:
+  servlet:
+    context-path: /gestionempleados/api

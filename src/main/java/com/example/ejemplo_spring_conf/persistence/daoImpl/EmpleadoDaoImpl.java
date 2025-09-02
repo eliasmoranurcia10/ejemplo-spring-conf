@@ -1,8 +1,9 @@
-package com.example.ejemplo_spring_conf.domain.daoImpl;
+package com.example.ejemplo_spring_conf.persistence.daoImpl;
 
-import com.example.ejemplo_spring_conf.domain.dao.EmpleadoDao;
+import com.example.ejemplo_spring_conf.domain.repository.EmpleadoRepository;
 import com.example.ejemplo_spring_conf.persistence.entity.Empleado;
 import com.example.ejemplo_spring_conf.persistence.util.DbUtil;
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import java.sql.*;
@@ -10,8 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-@Service
-public class EmpleadoDaoImpl implements EmpleadoDao {
+@Repository
+public class EmpleadoDaoImpl implements EmpleadoRepository {
 
     @Override
     public Optional<Empleado> findById(int id) throws Exception {

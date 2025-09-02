@@ -1,0 +1,26 @@
+services:
+  postgres:                             #Host name/address se llamara asi postgres en pgadmin
+    image: postgres:16
+    restart: always
+    container_name: spring-conf
+    environment:
+      POSTGRES_USER: elias               #Username sera root en pgadmin
+      POSTGRES_PASSWORD: root           #Password sera root en pgadmin
+      POSTGRES_DB: postgres                 #Maintenance database se llamara demo
+    ports:
+      - "5434:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
