@@ -2,7 +2,7 @@ services:
   postgres:                             #Host name/address se llamara asi postgres en pgadmin
     image: postgres
     restart: always
-    container_name: spring-conf
+    container_name: postgres-db
     environment:
       POSTGRES_USER: elias               #Username sera root en pgadmin
       POSTGRES_PASSWORD: root           #Password sera root en pgadmin
@@ -10,6 +10,7 @@ services:
     ports: #5434: Se accede en local con localhost | 5432 se accede en remoto con postgres
       - "5434:5432"
     volumes:
+      - postgres_data:/var/lib/postgresql/data
       - ./src/main/resources/data.sql:/docker-entrypoint-initdb.d/data.sql:ro
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U elias -d postgres" ]
@@ -27,11 +28,18 @@ services:
     depends_on:
       - postgres
 
-  app:
+  springboot-app:
     build: .
+    container_name: springboot-jdbc
     depends_on:
       - postgres
     ports:
-      - "8095:8090"
+      - "8086:8080"
     environment:
-      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/postgres
+      SPRING_DATASOURCE_USERNAME: elias
+      SPRING_DATASOURCE_PASSWORD: root
+      #SPRING_PROFILES_ACTIVE: docker
+
+volumes:
+  postgres_data:
