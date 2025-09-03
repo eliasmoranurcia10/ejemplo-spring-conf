@@ -15,9 +15,9 @@ public class AppConfig {
     private static String password;
 
     public AppConfig(
-        @Value("${db.url}") String url,
-        @Value("${db.user}") String user,
-        @Value("${db.password}") String password
+        @Value("${spring.datasource.url}") String url,
+        @Value("${spring.datasource.username}") String user,
+        @Value("${spring.datasource.password}") String password
     ) {
         AppConfig.url = url;
         AppConfig.user = user;

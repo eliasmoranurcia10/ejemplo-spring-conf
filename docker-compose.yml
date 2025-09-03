@@ -27,11 +27,11 @@ services:
     depends_on:
       - postgres
 
-#  app:
-#    build: .
-#    depends_on:
-#      - postgres
-#    ports:
-#      - "8095:8090"
-#    environment:
-#      SPRING_PROFILES_ACTIVE: docker
+  app:
+    build: .
+    depends_on:
+      - postgres
+    ports:
+      - "8095:8090"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
